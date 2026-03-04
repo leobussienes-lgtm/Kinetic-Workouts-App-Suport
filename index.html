@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07070f;
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --blue: #0a84ff;
+    --green: #30d158;
+    --purple: #bf5af2;
+    --orange: #ff9f0a;
+    --text: #f0f0f8;
+    --muted: rgba(240,240,248,0.45);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* BG glow orbs */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 600px; height: 600px;
+    top: -100px; left: -150px;
+    background: radial-gradient(circle, rgba(10,132,255,0.18), transparent 70%);
+  }
+  body::after {
+    width: 500px; height: 500px;
+    top: 200px; right: -100px;
+    background: radial-gradient(circle, rgba(191,90,242,0.14), transparent 70%);
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(7,7,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #0a84ff, #bf5af2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 100px 24px 80px;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(10,132,255,0.4);
+    color: #60b0ff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--blue); }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--blue);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* SECTION WRAPPER */
+  .section {
+    position: relative; z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    letter-spacing: 1.5px;
+    line-height: 1.05;
+    margin-bottom: 48px;
+  }
+
+  /* FAQ */
+  .faq-grid { display: flex; flex-direction: column; gap: 4px; }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 22px 24px;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--blue); }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: transform 0.3s, background 0.2s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue); border-color: var(--blue); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s;
+    padding: 0 24px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+  }
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding: 0 24px 22px;
+  }
+
+  /* CONTACT */
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(circle, rgba(10,132,255,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, rgba(10,132,255,0.2), rgba(191,90,242,0.2));
+    border: 1px solid rgba(10,132,255,0.3);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .contact-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1.5px;
+  }
+  .contact-card p {
+    color: var(--muted);
+    max-width: 380px;
+    font-weight: 300;
+  }
+  .email-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(90deg, rgba(10,132,255,0.15), rgba(191,90,242,0.15));
+    border: 1px solid rgba(10,132,255,0.3);
+    color: #60b0ff;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .email-link:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 24px;
+  }
+
+  /* LEGAL */
+  .legal-tabs {
+    display: flex; gap: 8px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .legal-panel { display: none; }
+  .legal-panel.active { display: block; }
+  .legal-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 44px;
+  }
+  .legal-content h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    margin: 32px 0 10px;
+    color: var(--text);
+  }
+  .legal-content h3:first-child { margin-top: 0; }
+  .legal-content p, .legal-content li {
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+  }
+  .legal-content ul {
+    padding-left: 20px;
+    margin-bottom: 10px;
+  }
+  .legal-content a { color: var(--blue); text-decoration: none; }
+  .last-updated {
+    font-size: 0.78rem;
+    color: rgba(240,240,248,0.25);
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer p { color: var(--muted); font-size: 0.85rem; }
+  footer a { color: var(--muted); text-decoration: none; font-size: 0.85rem; }
+  footer a:hover { color: var(--text); }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 18px; }
+    .contact-card { padding: 32px 24px; }
+    .legal-content { padding: 28px 24px; }
+    footer { flex-direction: column; align-items: flex-start; padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-icon">🏋️</div>
+    <span class="nav-brand">SUPPORT</span>
+  </a>
+  <div class="nav-links">
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="#legal">Legal</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Help Center</div>
+  <h1>We've Got<br><span>You Covered</span></h1>
+  <p>Find answers to common questions or reach out directly — we're here to help.</p>
+  <a href="#contact" class="btn-primary">✉ Contact Support</a>
+</div>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-label" style="color: var(--blue)">Common Questions</div>
+  <h2>Frequently Asked<br>Questions</h2>
+
+  <div class="faq-grid">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How does the AI create my workout plan?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        When you set up your profile, our AI uses your age, weight, height, goal, activity level, available equipment, and chosen training days to generate a fully personalized workout plan. The plan is recalculated each time you update your profile or goals.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How does food scanning work?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Tap the "Scan Food with AI" button in the Nutrition tab, take a photo of your meal, and our AI will automatically identify the food and log the estimated calories, protein, carbs, and fat. You can review and edit the values before saving.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I change my goal after setup?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Yes. You can update your goal, stats, and workout preferences at any time from your profile settings. Your plan will be regenerated automatically to reflect your new objective.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What is Pro membership?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Pro membership unlocks unlimited AI food scans, full access to all workout plans, and all Mind Games features. You can subscribe to Pro from the More tab inside the app.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I cancel my subscription?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Subscriptions are managed through Apple. To cancel, go to your iPhone Settings → Apple ID → Subscriptions, find the app, and tap Cancel Subscription. Your Pro access remains active until the end of the current billing period.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        My workout plan looks wrong — what should I do?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Try updating your profile stats and regenerating your plan. If the issue persists, please contact us at leobussienes@gmail.com with a description of the problem and we'll look into it right away.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is my data stored securely?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Yes. Your personal data is stored securely and is never sold to third parties. Please refer to our Privacy Policy below for full details on how your data is collected and used.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-label" style="color: var(--green)">Get In Touch</div>
+  <h2>Still Need Help?</h2>
+
+  <div class="contact-card">
+    <div class="contact-icon">✉️</div>
+    <h3>Email Support</h3>
+    <p>Send us an email and we'll get back to you as soon as possible — usually within 24–48 hours.</p>
+    <a href="mailto:leobussienes@gmail.com" class="email-link">
+      📬 leobussienes@gmail.com
+    </a>
+    <p style="font-size:0.82rem; color: rgba(240,240,248,0.25); margin-top: 8px;">Response time: 24–48 hours</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LEGAL -->
+<section class="section" id="legal">
+  <div class="section-label" style="color: var(--purple)">Legal</div>
+  <h2>Privacy &amp; Terms</h2>
+
+  <div class="legal-tabs">
+    <button class="tab-btn active" onclick="showTab('privacy', this)">Privacy Policy</button>
+    <button class="tab-btn" onclick="showTab('terms', this)">Terms of Use</button>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="legal-panel active" id="tab-privacy">
+    <div class="legal-content">
+      <p class="last-updated">Last updated: March 2026</p>
+
+      <h3>Overview</h3>
+      <p>This app is committed to protecting your privacy. This Privacy Policy explains what information we collect, how we use it, and what rights you have in relation to it. By using the app, you agree to the collection and use of information as described in this policy.</p>
+
+      <h3>Information We Collect</h3>
+      <p>We collect the following types of information you provide directly when setting up your profile:</p>
+      <ul>
+        <li>Name, age, sex, height, and weight</li>
+        <li>Fitness goals and activity level</li>
+        <li>Training preferences and available equipment</li>
+        <li>Food and nutrition data you log manually or via AI scan</li>
+        <li>Workout completion and progress data</li>
+        <li>Mind Games scores and session data</li>
+      </ul>
+
+      <h3>How We Use Your Information</h3>
+      <p>Your information is used solely to provide and improve the app's features, including:</p>
+      <ul>
+        <li>Generating personalized workout and nutrition plans</li>
+        <li>Tracking your progress over time</li>
+        <li>Calculating daily calorie and macro targets</li>
+        <li>Improving AI recommendations and app functionality</li>
+      </ul>
+
+      <h3>Data Storage</h3>
+      <p>Your data is stored locally on your device and, where applicable, securely in the cloud to enable plan generation. We do not sell, trade, or rent your personal data to any third parties.</p>
+
+      <h3>Third-Party Services</h3>
+      <p>The app may use third-party services (such as AI providers) to process food scan images and generate plans. These providers operate under their own privacy policies and are bound by confidentiality agreements. No personally identifiable information is shared without necessity.</p>
+
+      <h3>Data Retention</h3>
+      <p>Your data is retained for as long as your account is active. You may request deletion of your data at any time by contacting us at <a href="mailto:leobussienes@gmail.com">leobussienes@gmail.com</a>.</p>
+
+      <h3>Children's Privacy</h3>
+      <p>This app is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13.</p>
+
+      <h3>Changes to This Policy</h3>
+      <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date. Continued use of the app after changes constitutes acceptance of the new policy.</p>
+
+      <h3>Contact</h3>
+      <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:leobussienes@gmail.com">leobussienes@gmail.com</a>.</p>
+    </div>
+  </div>
+
+  <!-- TERMS -->
+  <div class="legal-panel" id="tab-terms">
+    <div class="legal-content">
+      <p class="last-updated">Last updated: March 2026</p>
+
+      <h3>Acceptance of Terms</h3>
+      <p>By downloading or using this app, you agree to be bound by these Terms of Use. If you do not agree, please do not use the app.</p>
+
+      <h3>Use of the App</h3>
+      <p>This app is intended for personal, non-commercial use only. You agree not to:</p>
+      <ul>
+        <li>Reverse engineer, copy, or modify any part of the app</li>
+        <li>Use the app for any unlawful purpose</li>
+        <li>Attempt to gain unauthorized access to any part of the app or its servers</li>
+        <li>Reproduce or distribute any content from the app without permission</li>
+      </ul>
+
+      <h3>Health Disclaimer</h3>
+      <p>The workout plans, nutrition targets, and calorie estimates provided by this app are generated by AI and are for informational and general fitness purposes only. They are not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before starting any new fitness or nutrition program, especially if you have a pre-existing medical condition.</p>
+
+      <h3>Subscriptions & Payments</h3>
+      <p>Pro membership is available as an auto-renewing subscription billed through your Apple ID. Payment is charged at confirmation of purchase. Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period. You can manage and cancel your subscription at any time through your Apple ID account settings.</p>
+
+      <h3>Intellectual Property</h3>
+      <p>All content within the app — including but not limited to text, graphics, logos, and AI-generated plans — is the property of the app developer and is protected by applicable intellectual property laws.</p>
+
+      <h3>Limitation of Liability</h3>
+      <p>To the fullest extent permitted by law, the developer shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the app, including injury resulting from following workout or nutrition advice provided by the app.</p>
+
+      <h3>Termination</h3>
+      <p>We reserve the right to terminate or suspend access to the app at our sole discretion, without notice, for conduct that we believe violates these Terms of Use or is harmful to other users, us, or third parties.</p>
+
+      <h3>Governing Law</h3>
+      <p>These Terms of Use shall be governed by and construed in accordance with applicable laws. Any disputes shall be resolved through good-faith negotiation or, if necessary, through binding arbitration.</p>
+
+      <h3>Changes to These Terms</h3>
+      <p>We reserve the right to update these Terms of Use at any time. Continued use of the app after changes are posted constitutes your acceptance of the revised terms.</p>
+
+      <h3>Contact</h3>
+      <p>For any questions regarding these Terms, please contact <a href="mailto:leobussienes@gmail.com">leobussienes@gmail.com</a>.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 All rights reserved.</p>
+  <div style="display:flex; gap:24px;">
+    <a href="#legal" onclick="showTab('privacy', document.querySelector('.tab-btn'))">Privacy Policy</a>
+    <a href="#legal" onclick="showTab('terms', document.querySelectorAll('.tab-btn')[1])">Terms of Use</a>
+    <a href="mailto:leobussienes@gmail.com">Contact</a>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.legal-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
